@@ -63,12 +63,6 @@ async function run() {
       .db("All-Marathons")
       .collection("Marathons-Apply");
 
-    // await client.connect();
-    // await client.db("admin").command({ ping: 1 });
-    // console.log(
-    //   "Pinged your deployment. You successfully connected to MongoDB!"
-   
-
     app.get("/", (req, res) => {
       res.send("Marathon Server Side is ready");
     });
@@ -79,9 +73,7 @@ async function run() {
       verifyEmail,
       async (req, res) => {
         let { sort } = req.query;
-        // let { email } = req.query;
         console.log(sort);
-        // console.log(email);
         let sortFilter = {};
         if (sort === "asc") {
           sortFilter = { regi_start: -1 };
